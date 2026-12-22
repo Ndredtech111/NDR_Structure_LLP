@@ -1,0 +1,59 @@
+NDR Structure LLP — Website Source and Content
+Copyright (c) 2026 NDR Structure LLP. All rights reserved.
+Author: T Devamani Raju
+
+This is a proprietary licence notice, not an open-source licence.
+
+1. OWNERSHIP
+   The source code, design, layout, text, logos, trade names (including
+   "NDR Structure LLP" and the NDR logo) and other original material in this
+   repository belong to NDR Structure LLP, except for the third-party material
+   described in section 4.
+
+2. PERMITTED USE
+   NDR Structure LLP, and people it authorises in writing, may use, copy and
+   modify this repository solely to build, run, maintain and publish the
+   official NDR Structure LLP website.
+
+3. RESTRICTIONS
+   Without prior written permission from NDR Structure LLP you may not copy,
+   publish, sell, sublicense, distribute or re-use the code, design, text,
+   logos or images of this repository, in whole or in part, for any other
+   website, product or business. You may not use the NDR Structure LLP name or
+   logo in a way that suggests endorsement or affiliation.
+
+4. THIRD-PARTY MATERIAL (NOT OWNED BY NDR STRUCTURE LLP)
+   The following are used under their own terms. This licence does not change
+   those terms and grants no rights in them.
+
+   - Software dependencies (Next.js, React, Tailwind CSS, Framer Motion,
+     Lucide, sharp and others in package.json) are used under their own
+     open-source licences (mostly MIT / Apache-2.0).
+   - Fonts: Cormorant and Jost, served through next/font/google, are licensed
+     under the SIL Open Font License 1.1.
+   - Photographs in public/photos are from Unsplash and are used under the
+     Unsplash License (https://unsplash.com/license).
+   - Project renders, floor/master plans, the brochure PDF and the names
+     "Habulus", "Habulus Oasis Grove" and "Habulus Tranquil" belong to their
+     developer / respective owners. They are included for illustration of the
+     listed projects only. Written permission from the owner is required
+     before they are published, and they are not licensed by this file.
+   - Images supplied or generated for this project (for example the day and
+     night renders in images/ and public/) remain subject to the rights of
+     whoever created them. Confirm their licence before public launch.
+
+5. NO WARRANTY
+   This repository is provided "as is", without warranty of any kind. Property
+   details, prices, RERA information and approvals shown on the website are
+   indicative and must be verified with the developer and the Karnataka RERA
+   website. Nothing in this repository is legal, financial or investment advice.
+
+6. CONTACT
+   For permission requests: NDR Structure LLP,
+   #415, 8th Cross, 8th Main, Sunshine Layout, BTM 2nd Stage,
+   Bangalore, Karnataka 560076.
+
+---------------------------------------------------------------------------
+Note for the owner: this text is a plain-language starting point. Have it
+reviewed by qualified legal counsel before relying on it, and replace it with
+an open-source licence (for example MIT) only if you decide to open the code.
