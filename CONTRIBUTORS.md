@@ -4,7 +4,7 @@ Thank you to everyone who has helped build the NDR Structure LLP website.
 
 ## Author
 
-- **T Devamani Raju** — author and project owner of this website.
+- **T Devamani Raju** (<tmaniraj1111@gmail.com>) — author and project owner of this website.
 
 ## Owner
 

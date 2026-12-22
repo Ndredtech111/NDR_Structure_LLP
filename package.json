@@ -2,7 +2,7 @@
   "name": "ndr-structure-llp",
   "version": "0.1.0",
   "private": true,
-  "author": "T Devamani Raju",
+  "author": "T Devamani Raju <tmaniraj1111@gmail.com>",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

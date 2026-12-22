@@ -2,7 +2,7 @@
 
 A multi-page real-estate website for **NDR Structure LLP** (Bengaluru).
 
-**Author:** T Devamani Raju
+**Author:** T Devamani Raju (<tmaniraj1111@gmail.com>)
 
 **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Lucide icons · `next/image` · `sharp` (image processing)
 
