@@ -1,5 +1,6 @@
 "use client";
 import ThemeToggle from "./ThemeToggle";
+import { asset } from "@/lib/asset";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -59,8 +60,8 @@ export default function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "bg-cream/95 shadow-[0_1px_0_rgba(0,0,0,.08)] backdrop-blur" : "bg-cream/90 backdrop-blur-sm"}`}>
       <div className={`container-x flex items-center justify-between transition-all duration-500 ${scrolled ? "h-16" : "h-20"}`}>
         <Link href="/" aria-label={`${company.name} — home`} className="flex items-center gap-3">
-          <Image src="/brand/logo.png" alt="" width={56} height={61} priority unoptimized className={`logo-for-light w-auto transition-all duration-500 ${scrolled ? "h-11" : "h-14"}`} />
-          <Image src="/brand/logo-light.png" alt="" width={56} height={61} unoptimized className={`logo-for-dark w-auto transition-all duration-500 ${scrolled ? "h-11" : "h-14"}`} />
+          <Image src={asset("/brand/logo.png")} alt="" width={56} height={61} priority unoptimized className={`logo-for-light w-auto transition-all duration-500 ${scrolled ? "h-11" : "h-14"}`} />
+          <Image src={asset("/brand/logo-light.png")} alt="" width={56} height={61} unoptimized className={`logo-for-dark w-auto transition-all duration-500 ${scrolled ? "h-11" : "h-14"}`} />
           <span className="whitespace-nowrap font-sans text-[1.02rem] font-bold leading-tight tracking-[0.03em] text-ink min-[400px]:text-[1.1rem] xl:text-[1.2rem]">NDR Structure LLP</span>
         </Link>
 

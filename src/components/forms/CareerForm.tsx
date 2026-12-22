@@ -29,6 +29,7 @@ export default function CareerForm({ defaultPosition = "" }: { defaultPosition?:
     if (Object.keys(errs).length) return;
     setBusy(true);
     const fd = new FormData(); Object.entries(v).forEach(([k, x]) => fd.append(k, x)); fd.append("resume", file!);
+    if (process.env.NEXT_PUBLIC_STATIC === "1") { setState({ kind: "unconfigured", text: "This preview site cannot receive applications yet, so your details were NOT sent. Please email us your resume directly." }); return; }
     try {
       const res = await fetch("/api/careers", { method: "POST", body: fd });
       const j = await res.json().catch(() => ({}));

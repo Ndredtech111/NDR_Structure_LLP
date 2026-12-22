@@ -43,6 +43,7 @@ export default function EnquiryForm({ defaultProject = "", defaultType = "", dar
     if (Object.keys(errs).length) { document.getElementById(`${formName}-${Object.keys(errs)[0]}`)?.focus(); return; }
     setBusy(true);
     const wa = whatsappLink(enquiryMessage(v));
+    if (process.env.NEXT_PUBLIC_STATIC === "1") { setState({ kind: "unconfigured", text: "This preview site cannot receive enquiries yet, so your details were NOT sent.", wa }); setBusy(false); return; }
     try {
       const payload: EnquiryInput = { ...v, source: formName, ...track };
       const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { company, nav, whatsappLink } from "@/data/company";
@@ -10,7 +11,7 @@ export default function Footer() {
     <footer className="bg-ink text-white/70">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-5 lg:py-20">
         <div className="lg:col-span-2">
-          <Image src="/brand/logo-light.png" alt="NDR Structure LLP" width={96} height={104} unoptimized className="h-24 w-auto" />
+          <Image src={asset("/brand/logo-light.png")} alt="NDR Structure LLP" width={96} height={104} unoptimized className="h-24 w-auto" />
           <p className="mt-6 max-w-sm font-serif text-xl text-white">{company.tagline}</p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed">{company.description}</p>
         </div>

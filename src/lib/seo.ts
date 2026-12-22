@@ -6,7 +6,7 @@ export function pageMeta(opts: { title: string; description: string; path: strin
     title: opts.title,
     description: opts.description,
     alternates: { canonical: opts.path },
-    robots: opts.noindex ? { index: false, follow: true } : undefined,
+    robots: process.env.NEXT_PUBLIC_STATIC === "1" ? { index: false, follow: false } : opts.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       title: `${opts.title} | ${company.name}`,
       description: opts.description,

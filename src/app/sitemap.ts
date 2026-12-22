@@ -5,6 +5,8 @@ import { services } from "@/data/services";
 import { locations } from "@/data/locations";
 import { articles } from "@/data/insights";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const fixed = ["", "/about", "/projects", "/services", "/locations", "/insights", "/contact", "/careers", "/privacy-policy", "/terms-and-conditions", "/disclaimer", "/rera-disclosures"];

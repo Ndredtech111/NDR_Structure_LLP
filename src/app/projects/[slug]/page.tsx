@@ -1,4 +1,5 @@
 import { DetailedSpecs } from "@/components/projects/DetailedSpecs";
+import { asset } from "@/lib/asset";
 import NumIcon, { type NumIconName } from "@/components/ui/NumIcon";
 import { SpecList } from "@/components/projects/SpecList";
 import { StatsStrip } from "@/components/projects/StatsStrip";
@@ -117,7 +118,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <section className="bg-paper py-20 md:py-28">
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6"><SectionHeading eyebrow="Master plan" title="Ten acres, planned around open space." />
-              <a href={p.masterPlan.src} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><Maximize2 size={15} />View full size</a></div>
+              <a href={asset(p.masterPlan.src)} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><Maximize2 size={15} />View full size</a></div>
             <Reveal className="mt-10"><div className="relative overflow-hidden border border-ink/10 bg-white p-3 md:p-6">
               <Image src={p.masterPlan.src} alt={`Master plan of ${p.name}`} width={2200} height={1512} sizes="(min-width:1280px) 1200px, 100vw" className={`h-auto w-full ${p.masterPlan.night ? "img-day" : ""}`} />
               {p.masterPlan.night && <Image src={p.masterPlan.night} alt="" aria-hidden width={2200} height={1512} sizes="(min-width:1280px) 1200px, 100vw" className="img-night absolute inset-0 h-full w-full object-contain p-3 md:p-6" />}
@@ -215,7 +216,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="border border-ink/10 bg-white p-8"><p className="eyebrow mb-3">Pricing</p><p className="font-serif text-3xl">{formatPrice(p.startingPrice)}</p><p className="mt-3 text-sm text-muted">Pricing is indicative and subject to change. Request a detailed cost sheet from our team.</p></div>
           <div className="border border-ink/10 bg-white p-8"><p className="eyebrow mb-3">RERA Information</p><p className="break-all font-serif text-2xl">{p.rera ?? "To be confirmed"}</p><p className="mt-3 text-sm text-muted">Please verify this registration on the Karnataka RERA website before you pay anything. <Link href="/rera-disclosures" className="underline">Read more</Link>.</p></div>
           <div className="border border-ink/10 bg-white p-8"><p className="eyebrow mb-3">Brochure</p>
-            {p.brochureUrl ? <><p className="text-sm text-muted">The developer's project brochure (PDF).</p><a href={p.brochureUrl} download className="btn btn-dark mt-4"><Download size={16} />Download Brochure</a></> : <><FileText className="text-gold" /><p className="mt-3 text-sm text-muted">Brochure not yet available. Request it through the form below.</p></>}
+            {p.brochureUrl ? <><p className="text-sm text-muted">The developer's project brochure (PDF).</p><a href={asset(p.brochureUrl)} download className="btn btn-dark mt-4"><Download size={16} />Download Brochure</a></> : <><FileText className="text-gold" /><p className="mt-3 text-sm text-muted">Brochure not yet available. Request it through the form below.</p></>}
           </div>
         </div>
       </section>
