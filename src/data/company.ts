@@ -60,7 +60,6 @@ export const nav = {
       ],
     },
     { label: "Locations", href: "/locations" },
-    { label: "Insights", href: "/insights" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [

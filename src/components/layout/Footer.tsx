@@ -19,6 +19,7 @@ export default function Footer() {
           <h3 className="eyebrow mb-5 !font-sans !text-gold">Explore</h3>
           <ul className="space-y-3 text-sm">
             {nav.main.map((n) => <li key={n.href}><Link className="hover:text-gold" href={n.href}>{n.label}</Link></li>)}
+            <li><Link className="hover:text-gold" href="/insights">Insights</Link></li>
             <li><Link className="hover:text-gold" href="/careers">Careers</Link></li>
           </ul>
         </div>
