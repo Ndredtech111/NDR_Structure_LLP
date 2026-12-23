@@ -149,14 +149,14 @@ brouchar/         developer brochure PDF (source)
 
 ## Deploy to GitHub Pages (preview)
 
-Live preview: https://manirajdeva.github.io/ndr-structure-llp/
+Live preview: https://ndredtech111.github.io/NDR_Structure_LLP/
 
 `.github/workflows/pages.yml` builds a **fully static** copy on every push to `main` and publishes it.
 
 - GitHub Pages is static hosting, so the build leaves out `src/app/api` and the **enquiry / careers forms do not send anything** there (they tell the visitor so and offer WhatsApp).
 - The preview is marked `noindex` and `robots.txt` disallows everything, so search engines do not list it.
 - Static build settings (`STATIC_EXPORT=1`, `NEXT_PUBLIC_STATIC=1`, `BASE_PATH`) are set in the workflow; `next.config.ts` switches to `output: "export"` with a base path and a custom image loader.
-- To test it locally: set those variables, temporarily move `src/app/api` out, run `npx next build`, and serve `.next-static` under `/ndr-structure-llp/`.
+- To test it locally: set those variables, temporarily move `src/app/api` out, run `npx next build`, and serve `.next-static` under `/NDR_Structure_LLP/`.
 - For the real launch use a host that runs Node (Vercel, Netlify, a VPS) so the enquiry API works, then use a normal `npm run build`.
 
 ---
