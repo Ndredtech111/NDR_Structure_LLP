@@ -10,7 +10,7 @@ export default function CtaBand({ title = "Let's find the right property for you
         <h2 className="mx-auto max-w-3xl text-3xl md:text-5xl">{title}</h2>
         <p className="mx-auto mt-5 max-w-xl text-white/65">{text}</p>
         <div className="mt-9 flex flex-wrap justify-center gap-4">
-          <Link href="/contact" className="btn btn-gold">Book a Consultation</Link>
+          <Link href="/contact#visit" className="btn btn-gold">Book a Consultation</Link>
           <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-outline text-white">WhatsApp Us</a>
         </div>
       </Reveal>

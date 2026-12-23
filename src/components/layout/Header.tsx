@@ -96,7 +96,7 @@ export default function Header() {
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          <Link href="/contact" className="btn btn-gold max-xl:!hidden !px-5 !py-3 !text-[0.7rem] whitespace-nowrap">Book a Consultation</Link>
+          <Link href="/contact#visit" className="btn btn-gold max-xl:!hidden !px-5 !py-3 !text-[0.7rem] whitespace-nowrap">Book a Consultation</Link>
           <button className="p-2 text-ink lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
@@ -130,7 +130,7 @@ export default function Header() {
                   </motion.li>
                 ))}
               </ul>
-              <Link href="/contact" className="btn btn-gold mt-8 w-full">Book a Consultation</Link>
+              <Link href="/contact#visit" className="btn btn-gold mt-8 w-full">Book a Consultation</Link>
               <a href={`tel:${company.phone.tel}`} className="mt-4 flex items-center justify-center gap-2 py-3 text-sm text-white/70"><Phone size={16} />{company.phone.value}</a>
             </nav>
           </motion.div>

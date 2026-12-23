@@ -22,7 +22,7 @@ export default function Contact() {
       <PageHero eyebrow="Contact" title="Let's talk about your next property." text="Book a consultation, request a site visit or simply ask a question." art={{ hue: 38, variant: 0 }} scene={<ContactScene />} crumbs={[{ label: "Contact" }]} />
       <section className="py-12 md:py-16">
         <div className="container-x">
-          <div className="enq-card grid gap-8 border border-ink/10 bg-white p-5 shadow-[0_30px_70px_-45px_rgba(0,0,0,.35)] md:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10" id="visit">
+          <div className="enq-card grid gap-8 border border-ink/10 bg-white p-5 shadow-[0_30px_70px_-45px_rgba(0,0,0,.35)] md:p-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10" id="visit" style={{ scrollMarginTop: "7rem" }}>
             <EnquiryForm formName="contact" title="Enquiry & site visit request" />
             <div className="min-h-[24rem] lg:min-h-0"><EnquiryCollage location="BTM 2nd Stage, Bengaluru" /></div>
           </div>
