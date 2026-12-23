@@ -19,6 +19,7 @@ const values = [
 ];
 
 const SHOW_LEADERSHIP = false;
+const SHOW_MILESTONES = false;
 
 export default function About() {
   return (
@@ -76,6 +77,8 @@ export default function About() {
       </section>
       )}
 
+      {/* Milestones are hidden until the company supplies its real history. Set SHOW_MILESTONES to true to show them. */}
+      {SHOW_MILESTONES && (
       <section className="bg-paper py-24 md:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-2">
           <div>
@@ -87,6 +90,7 @@ export default function About() {
           </ol>
         </div>
       </section>
+      )}
 
       <section className="py-24 md:py-32">
         <div className="container-x">
