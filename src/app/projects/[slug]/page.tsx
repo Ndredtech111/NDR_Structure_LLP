@@ -1,3 +1,5 @@
+import PlaceItem from "@/components/ui/PlaceItem";
+import AmenityItem from "@/components/ui/AmenityItem";
 import { DetailedSpecs } from "@/components/projects/DetailedSpecs";
 import { asset } from "@/lib/asset";
 import NumIcon, { type NumIconName } from "@/components/ui/NumIcon";
@@ -7,7 +9,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Download, MapPin, Route, Sparkles, FileText, ShieldCheck, Ruler, Building2, GraduationCap, HeartPulse, Maximize2, Info } from "lucide-react";
+import { IndianRupee, BadgeCheck, Download, MapPin, Route, Sparkles, FileText, ShieldCheck, Ruler, Building2, GraduationCap, HeartPulse, Maximize2, Info } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -119,10 +121,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="container-x">
             <div className="flex flex-wrap items-end justify-between gap-6"><SectionHeading eyebrow="Master plan" title="Ten acres, planned around open space." />
               <a href={asset(p.masterPlan.src)} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><Maximize2 size={15} />View full size</a></div>
-            <Reveal className="mt-10"><div className="relative overflow-hidden border border-ink/10 bg-white p-3 md:p-6">
-              <Image src={p.masterPlan.src} alt={`Master plan of ${p.name}`} width={2200} height={1512} sizes="(min-width:1280px) 1200px, 100vw" className={`h-auto w-full ${p.masterPlan.night ? "img-day" : ""}`} />
+            <Reveal className="mt-10"><div className="relative mx-auto w-full max-w-[min(100%,1280px,calc((100vh-9rem)*1.455+3rem))] overflow-hidden border border-ink/10 bg-white p-3 shadow-[0_24px_60px_-34px_rgba(23,24,24,.4)] md:p-6">
+              <Image src={p.masterPlan.src} alt={`Master plan of ${p.name}`} width={2200} height={1512} sizes="(min-width:1280px) 1280px, 100vw" className={`h-auto w-full ${p.masterPlan.night ? "img-day" : ""}`} />
               {p.masterPlan.night && <Image src={p.masterPlan.night} alt="" aria-hidden width={2200} height={1512} sizes="(min-width:1280px) 1200px, 100vw" className="img-night absolute inset-0 h-full w-full object-contain p-3 md:p-6" />}
-            </div><p className="mt-3 flex gap-2 text-xs text-muted"><Info size={14} className="mt-0.5 shrink-0" />{p.masterPlan.caption}</p></Reveal>
+            </div><p className="mx-auto mt-3 flex max-w-[1280px] gap-2 text-xs text-muted"><Info size={14} className="mt-0.5 shrink-0" />{p.masterPlan.caption}</p></Reveal>
           </div>
         </section>
       )}
@@ -136,14 +138,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div>
             <SectionHeading eyebrow="Floor Plans" title="Plans & layouts" />
             {p.floorPlans.length ? (
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {p.floorPlans.map((f) => (
-                  <div key={f.label} className="border border-ink/10 bg-white p-6">
-                    <div className="flex aspect-[4/3] items-center justify-center border border-dashed border-ink/20 text-muted"><Ruler size={28} strokeWidth={1.2} /></div>
-                    <p className="mt-4 font-medium">{f.label}</p><p className="text-sm text-muted">{f.size ?? "Size to be confirmed"}</p>
-                  </div>
+              <ul className="mt-8 border border-ink/10 bg-white">
+                {p.floorPlans.map((f, i) => (
+                  <li key={f.label + i} className="flex items-center justify-between gap-4 border-b border-ink/10 px-5 py-4 last:border-b-0">
+                    <span className="flex items-center gap-3 font-medium"><Ruler size={18} strokeWidth={1.4} className="shrink-0 text-gold" />{f.label}</span>
+                    <span className="text-sm text-muted">{f.size ?? "Size to be confirmed"}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             ) : (
               <div className="mt-8 border border-dashed border-ink/25 bg-white p-8"><Ruler size={28} strokeWidth={1.2} className="text-gold" /><p className="mt-4 font-medium">Floor plans are not published here yet.</p><p className="mt-2 text-sm text-muted">Ask our team for the unit plans and sizes of the homes using the enquiry form below.</p></div>
             )}
@@ -165,7 +167,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="container-x">
           <SectionHeading dark eyebrow="Amenities" title="Thoughtful amenities" />
           <ul className="mt-12 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-            {p.amenities.map((a) => <li key={a} className="flex items-center gap-3 border-b border-white/10 pb-4"><Sparkles size={16} className="shrink-0 text-gold" />{a}</li>)}
+            {p.amenities.map((a) => <AmenityItem key={a} label={a} />)}
           </ul>
           {p.amenityKey && (
             <details className="group mt-12 border border-white/15 p-6">
@@ -205,18 +207,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <section className="bg-paper py-20 md:py-28">
         <div className="container-x grid gap-14 md:grid-cols-2">
-          <div><SectionHeading eyebrow="Location" title="Location advantages" /><ul className="mt-8 space-y-4">{p.locationAdvantages.map((a) => <li key={a} className="flex gap-3 text-muted"><MapPin size={18} className="mt-1 shrink-0 text-gold" />{a}</li>)}</ul></div>
-          <div><SectionHeading eyebrow="Connectivity" title="Getting around" /><ul className="mt-8 space-y-4">{p.connectivity.map((a) => <li key={a} className="flex gap-3 text-muted"><Route size={18} className="mt-1 shrink-0 text-gold" />{a}</li>)}</ul></div>
+          <div><SectionHeading eyebrow="Location" title="Location advantages" /><ul className="mt-8 space-y-4">{p.locationAdvantages.map((a) => <PlaceItem key={a} label={a} kind="location" />)}</ul></div>
+          <div><SectionHeading eyebrow="Connectivity" title="Getting around" /><ul className="mt-8 space-y-4">{p.connectivity.map((a) => <PlaceItem key={a} label={a} kind="route" />)}</ul></div>
         </div>
         {p.source && <p className="container-x mt-12 flex gap-2 text-xs text-muted"><Info size={14} className="mt-0.5 shrink-0" />{p.source}</p>}
       </section>
 
       <section className="py-20 md:py-28">
-        <div className="container-x grid gap-8 md:grid-cols-3">
-          <div className="border border-ink/10 bg-white p-8"><p className="eyebrow mb-3">Pricing</p><p className="font-serif text-3xl">{formatPrice(p.startingPrice)}</p><p className="mt-3 text-sm text-muted">Pricing is indicative and subject to change. Request a detailed cost sheet from our team.</p></div>
-          <div className="border border-ink/10 bg-white p-8"><p className="eyebrow mb-3">RERA Information</p><p className="break-all font-serif text-2xl">{p.rera ?? "To be confirmed"}</p><p className="mt-3 text-sm text-muted">Please verify this registration on the Karnataka RERA website before you pay anything. <Link href="/rera-disclosures" className="underline">Read more</Link>.</p></div>
-          <div className="border border-ink/10 bg-white p-8"><p className="eyebrow mb-3">Brochure</p>
-            {p.brochureUrl ? <><p className="text-sm text-muted">The developer's project brochure (PDF).</p><a href={asset(p.brochureUrl)} download className="btn btn-dark mt-4"><Download size={16} />Download Brochure</a></> : <><FileText className="text-gold" /><p className="mt-3 text-sm text-muted">Brochure not yet available. Request it through the form below.</p></>}
+        <div className="container-x grid gap-8 md:grid-cols-2">
+          <div className="group flex flex-col border border-ink/10 bg-white p-8 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_40px_-24px_rgba(23,24,24,.35)]">
+            <div className="flex items-center justify-between gap-4"><p className="eyebrow">Pricing</p><span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 text-gold transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:border-gold group-hover:bg-gold group-hover:text-[#171818]"><IndianRupee size={20} strokeWidth={1.5} /></span></div>
+            <p className="mt-6 font-serif text-3xl">{formatPrice(p.startingPrice)}</p>
+            <p className="mt-3 text-sm text-muted">Pricing is indicative and subject to change. Request a detailed cost sheet from our team.</p>
+          </div>
+          <div className="group flex flex-col border border-ink/10 bg-white p-8 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_40px_-24px_rgba(23,24,24,.35)]">
+            <div className="flex items-center justify-between gap-4"><p className="eyebrow">RERA Information</p><span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/15 text-gold transition-all duration-300 group-hover:scale-110 group-hover:-rotate-6 group-hover:border-gold group-hover:bg-gold group-hover:text-[#171818]"><BadgeCheck size={20} strokeWidth={1.5} /></span></div>
+            <p className="mt-6 break-all font-serif text-3xl">{p.rera ?? "To be confirmed"}</p>
+            <p className="mt-3 text-sm text-muted">Please verify this registration on the Karnataka RERA website before you pay anything. <Link href="/rera-disclosures" className="underline">Read more</Link>.</p>
           </div>
         </div>
       </section>
