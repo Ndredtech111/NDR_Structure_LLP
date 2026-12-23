@@ -18,6 +18,8 @@ const values = [
   ["Diligence", "Verification before commitment, always."],
 ];
 
+const SHOW_LEADERSHIP = false;
+
 export default function About() {
   return (
     <>
@@ -61,6 +63,8 @@ export default function About() {
         </div>
       </section>
 
+      {/* Leadership is hidden until real names, photos and bios are supplied. Set SHOW_LEADERSHIP to true to show it. */}
+      {SHOW_LEADERSHIP && (
       <section className="py-24 md:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Leadership" title="The people behind NDR Structure LLP" />
@@ -70,6 +74,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      )}
 
       <section className="bg-paper py-24 md:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-2">
