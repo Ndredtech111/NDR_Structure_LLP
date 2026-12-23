@@ -28,6 +28,8 @@ const why = [
   { icon: HeartHandshake, t: "Support beyond the sale", d: "Documentation, loan and handover coordination so the journey stays smooth." },
 ];
 
+const SHOW_TESTIMONIALS = false;
+
 export default function Home() {
   return (
     <>
@@ -150,7 +152,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
+      {/* Testimonials are hidden until verified client testimonials are available. Set SHOW_TESTIMONIALS to true to show them. */}
+      {SHOW_TESTIMONIALS && (
       <section className="py-24 md:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Client Voices" title="What clients say about working with us." />
@@ -166,6 +169,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* INSIGHTS */}
       <section className="bg-paper py-24 md:py-32">

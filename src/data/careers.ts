@@ -1,3 +1,6 @@
+/** Set to true to show the "Open positions" list (and its titles in the application form) once real vacancies are added below. */
+export const showOpenings = false;
+
 /** Placeholder openings — replace with real vacancies. */
 export const openings = [
   {

@@ -3,7 +3,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import PlaceholderNote from "@/components/ui/Placeholder";
 import CareerForm from "@/components/forms/CareerForm";
-import { openings, cultureValues } from "@/data/careers";
+import { openings, cultureValues, showOpenings } from "@/data/careers";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({ title: "Careers", description: "Join NDR Structure LLP — explore current openings and apply online.", path: "/careers" });
@@ -16,6 +16,7 @@ export default function Careers() {
         <div className="container-x"><SectionHeading eyebrow="Culture" title="How we work" />
           <div className="mt-12 grid gap-8 md:grid-cols-3">{cultureValues.map((c, i) => <Reveal key={c.title} delay={i * 0.08}><h3 className="border-t-2 border-gold pt-5 text-2xl">{c.title}</h3><p className="mt-3 text-muted">{c.text}</p></Reveal>)}</div></div>
       </section>
+      {showOpenings && (
       <section id="openings" className="bg-paper py-20 md:py-28">
         <div className="container-x"><SectionHeading eyebrow="Current Openings" title="Open positions" />
           <div className="mt-5"><PlaceholderNote>Sample openings — replace with real vacancies.</PlaceholderNote></div>
@@ -36,6 +37,7 @@ export default function Careers() {
           </div>
         </div>
       </section>
+      )}
       <section id="apply" className="py-20 md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeading eyebrow="Apply" title="Send us your application" text="Upload your resume and tell us a little about yourself." />

@@ -9,7 +9,10 @@ Some parts of the website were built as placeholders because the real company in
 | **Leadership** — "The people behind NDR Structure LLP" (three empty cards) | About (`/about`) | Needs real names, designations, photos and short bios | In [`src/app/about/page.tsx`](src/app/about/page.tsx) set `const SHOW_LEADERSHIP = true;`, then replace the three placeholder cards with the real team |
 | **Milestones** — "Our journey" (`[Year] — Milestone to be added`) | About (`/about`) | Needs the company's real history and years | In the same file set `const SHOW_MILESTONES = true;`, then replace the placeholder list with real years and milestones |
 
-Both are controlled by the two `const SHOW_… = false;` lines near the top of `src/app/about/page.tsx`. The code is kept, only not displayed.
+| **Client voices** — two "[Verified client testimonial to be added…]" boxes | Home (`/`) | Needs real testimonials with the client's written permission | In [`src/app/page.tsx`](src/app/page.tsx) set `const SHOW_TESTIMONIALS = true;`, then replace the two placeholder boxes with real quotes |
+| **Open positions** — two "(Sample opening)" jobs | Careers (`/careers`) | Needs real vacancies. The "Position" choices in the application form also no longer list the sample jobs (only "General application") | In [`src/data/careers.ts`](src/data/careers.ts) replace the sample openings with real ones and set `export const showOpenings = true;` |
+
+The switches are the `const SHOW_… = false;` lines (Leadership and Milestones in `src/app/about/page.tsx`, testimonials in `src/app/page.tsx`) and `showOpenings` in `src/data/careers.ts`. The code is kept, only not displayed.
 
 Also hidden automatically (no action needed): the "Sample listings" banners on Home and Projects appear **only** if a project is marked `isPlaceholder: true` in `src/data/projects.ts`. All current projects are real, so the banners do not show.
 
@@ -18,8 +21,6 @@ Also hidden automatically (no action needed): the "Sample listings" banners on H
 | Where | What is shown | What is needed |
 |---|---|---|
 | About → "Why NDR Structure LLP exists" | Note: "Founding story, year of establishment and milestones to be provided by the company." | Real founding story and year, or hide the note |
-| Home → Client voices | Two testimonial boxes: "[Verified client testimonial to be added…]" | Real, written-permission testimonials, or hide the section |
-| Careers → Open positions | Two "(Sample opening)" jobs and a "replace with real vacancies" note | Real vacancies in `src/data/careers.ts`, or hide the list |
 | Locations | Note: "Confirm the markets the company actively serves before launch." | Confirm served markets |
 | Footer / schema | LLPIN shows `[LLPIN — to be provided]` in `src/data/company.ts` | Real LLPIN |
 | RERA disclosures | Agent registration details "[to be provided…]" | Real RERA agent registration details, if applicable |

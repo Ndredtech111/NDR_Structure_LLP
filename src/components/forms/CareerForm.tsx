@@ -2,11 +2,11 @@
 import { useState } from "react";
 import { Loader2, Upload } from "lucide-react";
 import { Field, Status } from "./Field";
-import { openings } from "@/data/careers";
+import { openings, showOpenings } from "@/data/careers";
 import { validateCareer } from "@/lib/validate";
 
 export default function CareerForm({ defaultPosition = "" }: { defaultPosition?: string }) {
-  const [v, setV] = useState({ name: "", phone: "", email: "", position: defaultPosition, message: "", website: "" });
+  const [v, setV] = useState({ name: "", phone: "", email: "", position: defaultPosition || (showOpenings ? "" : "General application"), message: "", website: "" });
   const [file, setFile] = useState<File | null>(null);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [busy, setBusy] = useState(false);
@@ -49,7 +49,7 @@ export default function CareerForm({ defaultPosition = "" }: { defaultPosition?:
         <Field id="c-email" label="Email *" error={errors.email}><input {...c("email")} type="email" value={v.email} onChange={(e) => set("email", e.target.value)} /></Field>
         <Field id="c-position" label="Position *" error={errors.position}>
           <select {...c("position")} value={v.position} onChange={(e) => set("position", e.target.value)}>
-            <option value="">Select</option>{openings.map((o) => <option key={o.id}>{o.title}</option>)}<option>General application</option>
+            <option value="">Select</option>{showOpenings && openings.map((o) => <option key={o.id}>{o.title}</option>)}<option>General application</option>
           </select>
         </Field>
       </div>
