@@ -16,8 +16,8 @@ export default function InsightsBrowser() {
       <section className="py-16 md:py-24">
         <div className="container-x">
           <nav aria-label="Insight categories" className="flex flex-wrap gap-2">
-            <Link href="/insights" className={`border px-5 py-2.5 text-[0.72rem] uppercase tracking-[0.14em] ${!active ? "border-ink bg-ink text-white" : "border-ink/20 hover:border-gold"}`}>All</Link>
-            {insightCategories.map((c) => <Link key={c} href={`/insights?category=${categorySlug(c)}`} className={`border px-5 py-2.5 text-[0.72rem] uppercase tracking-[0.14em] ${active === c ? "border-ink bg-ink text-white" : "border-ink/20 hover:border-gold"}`}>{c}</Link>)}
+            <Link href="/insights" scroll={false} className={`border px-5 py-2.5 text-[0.72rem] uppercase tracking-[0.14em] ${!active ? "border-ink bg-ink text-white" : "border-ink/20 hover:border-gold"}`}>All</Link>
+            {insightCategories.map((c) => <Link key={c} href={`/insights?category=${categorySlug(c)}`} scroll={false} className={`border px-5 py-2.5 text-[0.72rem] uppercase tracking-[0.14em] ${active === c ? "border-ink bg-ink text-white" : "border-ink/20 hover:border-gold"}`}>{c}</Link>)}
           </nav>
           <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {list.map((a, i) => (
