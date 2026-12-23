@@ -40,10 +40,11 @@ export default function EnquiryForm({ defaultProject = "", defaultType = "", dar
     if (Object.keys(errs).length) { document.getElementById(`${formName}-${Object.keys(errs)[0]}`)?.focus(); return; }
     setBusy(true);
     const wa = whatsappLink(enquiryMessage(v));
-    if (process.env.NEXT_PUBLIC_STATIC === "1") { setState({ kind: "unconfigured", text: "This preview site cannot receive enquiries yet, so your details were NOT sent.", wa }); setBusy(false); return; }
+    const apiUrl = process.env.NEXT_PUBLIC_ENQUIRY_API_URL || "/api/enquiry";
+    if (process.env.NEXT_PUBLIC_STATIC === "1" && !process.env.NEXT_PUBLIC_ENQUIRY_API_URL) { setState({ kind: "unconfigured", text: "This preview site cannot receive enquiries yet, so your details were NOT sent.", wa }); setBusy(false); return; }
     try {
       const payload: EnquiryInput = { ...v, source: formName, ...track };
-      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await fetch(apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await res.json().catch(() => ({}));
       if (res.ok && j.ok) { setState({ kind: "ok", text: "Thank you — your enquiry has been submitted. Our team will get in touch shortly." }); setV((s) => ({ ...s, name: "", phone: "", email: "", message: "", visitDate: "", consent: false })); }
       else if (res.status === 422 && j.errors) setErrors(j.errors);
