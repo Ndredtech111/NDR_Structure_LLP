@@ -71,7 +71,7 @@ export default function FloatingActions() {
             <div ref={end} />
           </div>
           <form onSubmit={submit} className="flex items-center gap-2 border-t border-white/10 p-3">
-            <input ref={input} value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder="Ask about projects, sizes, contact…" aria-label="Your question"
+            <input ref={input} style={{ outline: "none", fontSize: "16px" }} value={text} onChange={(e) => setText(e.target.value)} maxLength={300} placeholder="Ask about projects, sizes, contact…" aria-label="Your question"
               className="min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[#FF5A1F] focus-visible:outline-none" />
             <button type="submit" aria-label="Send" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#FF5A1F] text-[#171818] transition hover:scale-105"><Send size={17} /></button>
           </form>

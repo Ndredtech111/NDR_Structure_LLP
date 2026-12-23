@@ -81,7 +81,7 @@ export default function Home() {
             <SectionHeading eyebrow="Featured Properties" title="Selected for location, quality and long-term value." />
             <Link href="/projects" className="btn-3d">All Projects <ArrowRight size={16} /></Link>
           </div>
-          <div className="mt-6"><PlaceholderNote>Sample listings — replace with verified projects before launch.</PlaceholderNote></div>
+          {projects.some((p) => p.isPlaceholder) && <div className="mt-6"><PlaceholderNote>Sample listings — replace with verified projects before launch.</PlaceholderNote></div>}
           <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
             {projects.slice(0, 3).map((p, i) => <Reveal key={p.slug} delay={i * 0.1}><ProjectCard p={p} large /></Reveal>)}
           </div>

@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <h3 className="mb-5 flex items-center gap-2 text-xl"><ShieldCheck size={18} className="text-gold" />Key facts</h3>
               <dl className="divide-y divide-ink/10 text-sm">
                 {[["Status", p.status], ["Type", p.type], ["Location", p.locality ?? region?.name ?? null], ["Starting price", p.startingPrice ? formatPrice(p.startingPrice) : null], ["RERA No.", p.rera]].map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-4 py-3"><dt className="text-muted">{k}</dt><dd className="break-all text-right font-medium">{v ?? TBC}</dd></div>
+                  <div key={k} className="flex justify-between gap-4 py-3"><dt className="text-muted">{k}</dt><dd className="text-right font-medium [overflow-wrap:anywhere]">{v ?? TBC}</dd></div>
                 ))}
               </dl>
             </aside>
