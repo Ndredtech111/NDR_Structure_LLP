@@ -526,3 +526,10 @@ html[data-theme="dark"] .enq-tile { box-shadow: 0 0 0 1px rgba(255,255,255,.06);
 
 /* full-width layout: no wide empty margins on large screens (header, hero, every section, footer) */
 :root:root .container-x { max-width: none; padding-inline: clamp(1.25rem, 3.4vw, 4.5rem); }
+
+/* the enquiry form carries both classes (.enq.on-dark), so the dark-panel rules must target the same element */
+.enq.on-dark .field { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.24); color: #fff; color-scheme: dark; }
+.enq.on-dark .field:focus { background: rgba(255,90,31,.08); }
+.enq.on-dark .field::placeholder { color: #fff; opacity: .45; }
+.enq.on-dark .enq-submit { background: var(--color-gold); color: #171818; }
+.enq.on-dark .enq-submit:hover { background: #fff; }

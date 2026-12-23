@@ -6,8 +6,6 @@ import { projects } from "@/data/projects";
 import { whatsappLink } from "@/data/company";
 import { validateEnquiry, type EnquiryInput } from "@/lib/validate";
 
-const types = ["Apartment", "Villa", "Office", "Retail", "Plot / Land", "Not sure yet"];
-const budgets = ["Under ₹1 Cr", "₹1 Cr – ₹3 Cr", "₹3 Cr – ₹5 Cr", "Above ₹5 Cr", "To be discussed"];
 
 /** Builds the WhatsApp message from whatever the visitor has filled in so far. */
 function enquiryMessage(v: { name: string; phone: string; email: string; project: string; propertyType: string; budget: string; visitDate: string; message: string }) {
@@ -35,7 +33,6 @@ export default function EnquiryForm({ defaultProject = "", defaultType = "", dar
   }, []);
 
   const set = (k: string, val: string | boolean) => { setV((s) => ({ ...s, [k]: val })); setErrors((e) => ({ ...e, [k]: undefined })); };
-  const today = new Date().toISOString().slice(0, 10);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault(); setState(null);
@@ -72,18 +69,7 @@ export default function EnquiryForm({ defaultProject = "", defaultType = "", dar
             {projects.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
           </select>
         </Field>
-        <Field id={id("propertyType")} label="Property type">
-          <select {...common("propertyType")} value={v.propertyType} onChange={(e) => set("propertyType", e.target.value)} className="field [&>option]:text-ink">
-            <option value="">Select</option>{types.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </Field>
-        <Field id={id("budget")} label="Budget">
-          <select {...common("budget")} value={v.budget} onChange={(e) => set("budget", e.target.value)} className="field [&>option]:text-ink">
-            <option value="">Select</option>{budgets.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </Field>
       </div>
-      <Field id={id("visitDate")} label="Preferred site visit date" error={errors.visitDate}><input {...common("visitDate")} type="date" min={today} value={v.visitDate} onChange={(e) => set("visitDate", e.target.value)} /></Field>
       <Field id={id("message")} label="Message" error={errors.message}><textarea {...common("message")} rows={2} placeholder="Tell us about your requirements, timeline or questions" value={v.message} onChange={(e) => set("message", e.target.value)} /></Field>
       {/* honeypot */}
       <div aria-hidden className="absolute -left-[9999px]"><label>Website<input tabIndex={-1} autoComplete="off" value={v.website} onChange={(e) => set("website", e.target.value)} /></label></div>

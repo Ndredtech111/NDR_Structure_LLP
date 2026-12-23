@@ -223,7 +223,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <section id="enquire" className="scroll-mt-24 bg-ink py-20 text-white md:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.3fr]">
-          <div><SectionHeading dark eyebrow="Site Visit Enquiry" title={`Visit ${p.name}`} text="Share your details and preferred date. Our team will confirm the visit with you." />{p.isPlaceholder && <div className="mt-6"><PlaceholderNote>Sample project — enquiry demonstrates the form only.</PlaceholderNote></div>}</div>
+          <div><SectionHeading dark eyebrow="Site Visit Enquiry" title={`Visit ${p.name}`} text="Share your details and mention a preferred date in the message. Our team will confirm the visit with you." />{p.isPlaceholder && <div className="mt-6"><PlaceholderNote>Sample project — enquiry demonstrates the form only.</PlaceholderNote></div>}</div>
           <EnquiryForm dark formName="project-enquiry" defaultProject={p.name} defaultType={p.type === "Plot" ? "Plot / Land" : p.type} />
         </div>
       </section>
