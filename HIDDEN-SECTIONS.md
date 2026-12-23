@@ -8,7 +8,6 @@ Some parts of the website were built as placeholders because the real company in
 |---|---|---|---|
 | **Leadership** — "The people behind NDR Structure LLP" (three empty cards) | About (`/about`) | Needs real names, designations, photos and short bios | In [`src/app/about/page.tsx`](src/app/about/page.tsx) set `const SHOW_LEADERSHIP = true;`, then replace the three placeholder cards with the real team |
 | **Milestones** — "Our journey" (`[Year] — Milestone to be added`) | About (`/about`) | Needs the company's real history and years | In the same file set `const SHOW_MILESTONES = true;`, then replace the placeholder list with real years and milestones |
-
 | **Client voices** — two "[Verified client testimonial to be added…]" boxes | Home (`/`) | Needs real testimonials with the client's written permission | In [`src/app/page.tsx`](src/app/page.tsx) set `const SHOW_TESTIMONIALS = true;`, then replace the two placeholder boxes with real quotes |
 | **Open positions** — two "(Sample opening)" jobs | Careers (`/careers`) | Needs real vacancies. The "Position" choices in the application form also no longer list the sample jobs (only "General application") | In [`src/data/careers.ts`](src/data/careers.ts) replace the sample openings with real ones and set `export const showOpenings = true;` |
 
