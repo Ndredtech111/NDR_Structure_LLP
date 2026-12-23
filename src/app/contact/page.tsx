@@ -1,7 +1,6 @@
 import { Phone, Mail, MapPin, MessageCircle, Clock } from "lucide-react";
 import ContactScene from "@/components/ui/ContactScene";
 import PageHero from "@/components/ui/PageHero";
-import PlaceholderNote from "@/components/ui/Placeholder";
 import SectionHeading from "@/components/ui/SectionHeading";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import EnquiryCollage from "@/components/forms/EnquiryCollage";
@@ -31,7 +30,6 @@ export default function Contact() {
           <div className="mt-16 grid gap-12 lg:grid-cols-[1.5fr_1fr]">
             <div>
               <SectionHeading eyebrow="Reach us" title="Contact details" />
-              <div className="mt-5"><PlaceholderNote>Official email to be provided — editable in src/data/company.ts</PlaceholderNote></div>
               <ul className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
                 {items.map(({ i: Icon, t, v, href, more }) => (
                   <li key={t} className="flex gap-5"><span className="flex h-11 w-11 shrink-0 items-center justify-center border border-gold/60"><Icon size={18} className="text-gold-dark" /></span>

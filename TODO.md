@@ -10,7 +10,7 @@ Legend: 🔴 must do before launch · 🟡 should do · 🟢 nice to have
 
 Edit `src/data/company.ts`. Anything marked "placeholder" is shown on the site with a visible "to be provided" label until you replace it.
 
-- [ ] 🔴 **Official email address** (currently `hello@your-domain.example`). After setting it, change `isPlaceholder` to `false`.
+- [x] **Official email address** — set to `info@ndrstructurellp.com`.
 - [ ] 🔴 **LLPIN / registration number** (currently "[LLPIN — to be provided]").
 - [ ] 🔴 **Confirm which number is used for WhatsApp** (currently +91 87223 55999, the first number).
 - [ ] 🟡 **Confirm office days** — hours are set to Mon–Sat, 9:30 am – 6:30 pm (Mon–Sat is an assumption).

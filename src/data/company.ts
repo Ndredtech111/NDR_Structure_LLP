@@ -17,7 +17,7 @@ export const company = {
   ],
   phone: { value: "+91 87223 55999", tel: "+918722355999", isPlaceholder: false },
   whatsapp: { number: "918722355999", isPlaceholder: false },
-  email: { value: "hello@your-domain.example", isPlaceholder: true },
+  email: { value: "info@ndrstructurellp.com", isPlaceholder: false },
   address: {
     lines: ["#415, 8th Cross, 8th Main, Sunshine Layout", "BTM 2nd Stage, Bangalore, Karnataka 560076"],
     street: "#415, 8th Cross, 8th Main, Sunshine Layout, BTM 2nd Stage",

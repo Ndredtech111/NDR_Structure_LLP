@@ -116,7 +116,6 @@ Secrets are server-side only. **Until a webhook URL is set, `/api/enquiry` and `
 
 The site deliberately does **not** invent company facts. These are placeholders or assumptions to review:
 
-- **Email address** — placeholder (`hello@your-domain.example`).
 - **LLPIN / registration details**, founding year, milestones, leadership names and photos — not provided; shown as clearly labelled placeholders.
 - **Office hours** — set to Mon–Sat, 9:30 am – 6:30 pm (days assumed; confirm).
 - **WhatsApp number** — currently the first phone number (+91 87223 55999). Confirm which number receives WhatsApp.

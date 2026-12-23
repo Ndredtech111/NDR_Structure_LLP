@@ -40,7 +40,6 @@ export default function Footer() {
             <li className="flex gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-gold" /><span>{company.address.lines.join(", ")}</span></li>
             <li className="flex gap-3"><MessageCircle size={16} className="mt-0.5 shrink-0 text-gold" /><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp enquiry</a></li>
           </ul>
-          <p className="mt-4 text-xs text-gold/80">Email address is a placeholder pending verification.</p>
         </div>
       </div>
       <div className="border-t border-white/10">
