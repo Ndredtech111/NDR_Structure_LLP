@@ -27,7 +27,9 @@ export const company = {
     isPlaceholder: false,
   },
   hours: "Mon – Sat, 9:30 am – 6:30 pm",
-  mapQuery: "#415, 8th Cross, 8th Main, Sunshine Layout, BTM 2nd Stage, Bangalore, Karnataka 560076",
+  // Exact pin of the office on Google Maps (latitude,longitude) and the shareable link.
+  mapQuery: "NDR INFOTECH @12.9134455,77.6073793",
+  mapsUrl: "https://maps.app.goo.gl/pt6GCAHqLNrLdmKY7",
   llpin: { value: "[LLPIN — to be provided]", isPlaceholder: true },
   social: [] as { label: string; href: string }[],
 };
