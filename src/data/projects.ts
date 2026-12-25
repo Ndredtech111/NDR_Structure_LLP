@@ -324,6 +324,77 @@ export const projects: Project[] = [
       ] },
     ],
   },
+  {
+    slug: "yuva-sunshine",
+    name: "Yuva Sunshine",
+    category: "Residential",
+    type: "Apartment",
+    status: "Ongoing",
+    region: "south-bengaluru",
+    locality: "Chandapura–Anekal Main Road (exact address to be confirmed)",
+    startingPrice: null,
+    tagline: "65 affordable apartments amid greenery, with a clubhouse, swimming pool and 1 km walking track near the Chandapura–Anekal Main Road.",
+    overview:
+      "Yuva Sunshine is a residential apartment community by Yuva Group with just 65 flats, planned to be stylish yet affordable for modern families. The homes sit amid greenery near the Chandapura–Anekal Main Road, with a grand clubhouse, swimming pool, indoor and outdoor sports, a banquet hall and a 1 km walking track. Construction is a premium RCC frame with solid AAC block walls, concealed ASTRAL plumbing and CERA sanitary fittings, with 100% power backup.",
+    specs: [
+      { label: "Developer", value: "Yuva Group" },
+      { label: "Total homes", value: "65 flats" },
+      { label: "Configurations", value: "1, 2 & 3 BHK" },
+      { label: "Apartment sizes", value: "622 – 1,449 sq ft (typical floor)" },
+      { label: "Structure", value: "RCC frame, solid AAC block walls" },
+      { label: "Power", value: "100% backup" },
+      { label: "Possession", value: null },
+    ],
+    floorPlans: [
+      { label: "1 BHK · East", size: "622 sq ft" },
+      { label: "1 BHK · West", size: "661 sq ft" },
+      { label: "2 BHK · North", size: "1,088 sq ft" },
+      { label: "2 BHK · East", size: "1,020 sq ft" },
+      { label: "2 BHK · East", size: "1,111 sq ft" },
+      { label: "2 BHK · North", size: "1,147 sq ft" },
+      { label: "3 BHK · East", size: "1,271 sq ft" },
+      { label: "3 BHK · East", size: "1,331 sq ft" },
+      { label: "3 BHK · North", size: "1,417 sq ft" },
+      { label: "3 BHK · East", size: "1,438 sq ft" },
+      { label: "3 BHK · North", size: "1,449 sq ft" },
+    ],
+    amenities: [
+      "Grand clubhouse", "Swimming pool", "Indoor and outdoor fitness", "Modern gym", "Indoor and outdoor sports",
+      "Kids' play areas", "Banquet hall", "Multipurpose hall", "1 km walking track", "Green landscape",
+      "School bus waiting lounge", "Rainwater harvesting", "24x7 security", "100% power backup",
+    ],
+    locationAdvantages: [
+      "Located near the Chandapura–Anekal Main Road, with connectivity to key parts of Bengaluru as stated by the developer",
+    ],
+    connectivity: [
+      "Chandapura–Anekal Main Road",
+    ],
+    rera: null,
+    brochureUrl: null,
+    art: { hue: 44, variant: 0 },
+    isPlaceholder: false,
+    image: "photo-1600607687920-4e2a09cf159d",
+    heroImage: "photo-1600607687920-4e2a09cf159d",
+    developer: "Yuva Group",
+    source: "Details on this page are taken from the developer's published Yuva Sunshine page. The images shown are representative stock photographs, not the project. The unit sizes are the developer's typical-floor list; exact location, price, possession and RERA registration are not published there, so please confirm them with the developer before you decide.",
+    detailedSpecs: [
+      { group: "Structure", items: [
+        { title: "RCC frame", text: "Premium RCC framed structure", icon: "frame" },
+        { title: "AAC block walls", text: "6 inch external and 4 inch internal lightweight AAC blocks", icon: "wall" },
+        { title: "Plastering", text: "Smooth lime-rendered interiors; sponge finish with cement paint outside", icon: "plaster" },
+      ] },
+      { group: "Finishes", items: [
+        { title: "Toilets", text: "White Johnson sanitary fittings; Johnson Continental CP fittings and taps", icon: "sanitary" },
+        { title: "Kitchen", text: "30 mm granite counter top with stainless steel sink", icon: "kitchen" },
+        { title: "Main entrance", text: "Decorated as per the architect's design", icon: "door" },
+      ] },
+      { group: "Services", items: [
+        { title: "100% power backup", text: "Backup for the community", icon: "generator" },
+        { title: "Plumbing", text: "Concealed ASTRAL PVC pipes with CP end fittings; CERA sanitary ware", icon: "pipe" },
+        { title: "Water", text: "Borewell, underground sump and overhead Sintex tank", icon: "tank" },
+      ] },
+    ],
+  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
