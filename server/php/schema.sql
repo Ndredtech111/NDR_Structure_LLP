@@ -14,6 +14,18 @@ CREATE TABLE IF NOT EXISTS enquiries (
   ip_hash       CHAR(64)     NOT NULL,
   user_agent    VARCHAR(300) NOT NULL DEFAULT '',
   mail_sent     TINYINT(1)   NOT NULL DEFAULT 0,
+  status        VARCHAR(20)  NOT NULL DEFAULT 'new',
+  notes         TEXT NULL,
+  handled_at    DATETIME NULL,
   KEY idx_created (created_at),
-  KEY idx_ip_created (ip_hash, created_at)
+  KEY idx_ip_created (ip_hash, created_at),
+  KEY idx_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Used by the admin page to limit sign-in attempts (the admin page also creates this itself if missing).
+CREATE TABLE IF NOT EXISTS admin_attempts (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  ip_hash    CHAR(64) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_ip (ip_hash, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

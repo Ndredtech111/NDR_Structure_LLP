@@ -153,6 +153,46 @@ Delete test rows afterwards in phpMyAdmin (`enquiries` → select the rows → D
 - **Backups:** hosting manager → **Backups → Manage**; also **Export** the `enquiries` table from phpMyAdmin regularly.
 - **Change the database password:** Databases → reset the user's password, then update `'pass'` in `config.php`.
 
+## 10. Admin page: view and manage enquiries
+
+A separate, password-protected page that lists every enquiry saved in the database. It runs on the same hosting, next to the API, and is **not** part of the public website.
+
+Address: `https://api.ndrinfotech.com/ndr-structure-api/admin/`
+
+**What it does**
+- Counters: new (not handled), today, last 7 days, all time.
+- Search by name, phone, email or message; filter by status, project and date.
+- Open an enquiry: call, WhatsApp or email the person in one click.
+- Set a status (New → Contacted → Follow-up → Closed) and keep private notes.
+- Download the filtered list as a CSV file (opens in Excel).
+- Delete an enquiry (asks for confirmation). Times are shown in IST.
+
+**Set it up (one time)**
+1. In the File Manager open `public_html/api.ndrinfotech.com/ndr-structure-api/`, create a folder named `admin`, and upload `index.php` and `.htaccess` from the repository's `server/php/admin/` folder into it.
+2. Edit the server's `config.php` and add this block before the closing `];` (copy it from `config.sample.php`):
+
+```php
+    'admin' => [
+        'username'      => 'admin',      // you can choose another name
+        'password_hash' => '',           // leave empty for now
+        'idle_minutes'  => 30,
+        'allowed_ips'   => [],
+    ],
+```
+
+3. Open the admin address in your browser. Because no password is set yet, it shows **Set up admin access**. Choose a strong password (at least 10 characters). The page gives you a long code that starts with `$2y$`.
+4. Paste that code between the quotes of `'password_hash' => ''` in `config.php` and save.
+5. Reload the admin address and sign in with your username and password.
+
+The first sign-in also adds the status and notes columns to the database automatically (no SQL needed).
+
+**Safety**
+- Five wrong sign-ins in 15 minutes lock that visitor out for 15 minutes.
+- You are signed out after 30 minutes of inactivity. Always use **Sign out** on shared computers.
+- To restrict the page to your office, put its public IP in `allowed_ips`, e.g. `['203.0.113.7']`.
+- Do not share the password or the `config.php` file. To change the password, repeat steps 3–4 with a new password.
+- Forgot the password? Set `'password_hash' => ''` again and repeat steps 3–5.
+
 ## Privacy and security notes
 
 - The form states that the visitor consents to being contacted. Keep the privacy policy page up to date with how enquiries are stored.
@@ -187,3 +227,4 @@ Delete test rows afterwards in phpMyAdmin (`enquiries` → select the rows → D
 - [ ] PowerShell test returned `ok : True`; row and email received
 - [ ] `ENQUIRY_API_URL` variable added; workflow re-run
 - [ ] Real test from https://ndrstructurellp.com/contact/ works; test rows deleted
+- [ ] Admin page uploaded, password set, sign-in works (Step 10)

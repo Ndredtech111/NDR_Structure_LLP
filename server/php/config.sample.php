@@ -22,4 +22,12 @@ return [
     ],
     // Max enquiries per visitor (IP) in the window below.
     'rate_limit'  => ['max' => 5, 'minutes' => 10],
+
+    // Admin page (https://…/admin/). Open the admin page once to get your password code, paste it below.
+    'admin' => [
+        'username'      => 'admin',
+        'password_hash' => '',          // leave empty first; the admin page then shows a setup form
+        'idle_minutes'  => 30,          // auto sign-out after this much inactivity
+        'allowed_ips'   => [],          // optional: e.g. ['203.0.113.7'] to allow only your office IP
+    ],
 ];
