@@ -60,8 +60,8 @@ export default function Home() {
       <section className="py-24 md:py-36">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[clamp(21rem,27vw,33rem)_minmax(0,1fr)] lg:gap-[clamp(3rem,6vw,8rem)]">
           <Reveal>
-            <div className="relative mx-auto aspect-[5/6] w-full max-w-md overflow-hidden bg-ink lg:max-h-[min(78vh,40rem)] lg:max-w-none">
-              <Picture id="/images/home-day.jpg" night="/images/home-night.jpg" alt="Miniature house on property documents and banknotes" sizes="(min-width:1024px) 33rem, 28rem" className="object-[50%_60%]" />
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden bg-ink lg:max-h-[min(78vh,40rem)] lg:max-w-none">
+              <Picture id="/images/welcome-villa-day.webp" night="/images/welcome-villa-night.webp" alt="Modern luxury villa with a glass balcony and landscaped garden" sizes="(min-width:1024px) 33rem, 28rem" className="object-[50%_50%]" />
               <div className="absolute inset-4 border border-gold/60" />
             </div>
           </Reveal>
