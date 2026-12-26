@@ -87,7 +87,7 @@ Brand: Graphite `#171818` · Bone `#ECE8E1` · Ignition Orange `#FF5A1F`. Fonts:
 
 - Stock photos: `public/photos/<id>-day.jpg` and `<id>-night.jpg` (ids listed in `src/data/photos.ts`).
 - Project photos: `public/projects/<slug>/…` — day file plus a `-night` file.
-- Home hero: `public/images/hero-day.jpg` / `hero-night.jpg`; welcome image `home-day.jpg` / `home-night.jpg`.
+- Home hero: `public/images/hero-day.jpg` / `hero-night.jpg`; welcome image `welcome-villa-day.webp` / `welcome-villa-night.webp`.
 - Enquiry collage: `public/photos/home-living-roof-day.webp` / `-night.webp`.
 - `src/components/ui/Picture.tsx` serves the day image and, if a night version exists, cross-fades it in dark mode.
 - Original/source files that are not served live in the top-level `images/` folder (kept for reference; safe to leave out of deployment).
